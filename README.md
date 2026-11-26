@@ -92,7 +92,7 @@ One word per thing, used everywhere.
 | Release | The contractor's payout of the shares nobody disputed, once the dispute window has closed. Each backer decides for their own share: one who does nothing lets it be paid. |
 | REP | Voting weight, counted only once delegated. Each jurisdiction's token has its own symbol; REP is this paper's name for it. |
 | REP burn | The DAO destroys a holder's REP. A constitutional proposal. |
-| REP floor | The least REP an Autonet epoch-close mints. When the tool pool it divides is worth less, the difference is minted as REP only, to the same earners in the same proportions. A Registry entry set by constitutional proposal. |
+| REP floor | The least REP an Autonet epoch-close mints. When the tool pool it divides is worth less, the difference is minted as REP only, to the same earners in the same proportions. A Registry entry set by ordinary proposal. |
 | REP rate | The share of a project's value that earns REP. REP = value x parity x rate. |
 | Review | A household's scores of a tool (correctness, simplicity, novelty and the charter's values) and its answer on whether the tool is malware, sealed until the anchor and public after it. It puts a share of the household's REP at risk, lost in proportion to how far the review lands from the other reviews of the round. |
 | Reward epoch | A proposal-funded payout to REP holders. Not the same as an Autonet epoch. |
