@@ -11,7 +11,7 @@ The current paper describes the nature and operating model of the On-Chain Juris
 The structure and activity of the jurisdiction emerge from the constraints and opportunities of its environment, and its existence requires:
 
 - **Physical infrastructure.** Energy, hardware and connectivity. A new jurisdiction runs on machines that are owned and powered outside of its trustless loop. As it matures, it can build and deploy its own.
-- **The settlement chain.** A public and permissionless blockchain to run the smart contracts. Its costs and rules limit xwhat can happen on-chain. It must be staked and decentralized enough that attacking it costs more than what might be otherwise gained from the jurisdiction.
+- **The settlement chain.** A public and permissionless blockchain to run the smart contracts. Its costs and rules limit what can happen on-chain. It must be staked and decentralized enough that attacking it costs more than what might be otherwise gained from the jurisdiction.
 - **Machine intelligence.** The models available at any given time, at first mostly from frontier labs. Their cost and capability set what Agents can do, until the tool library and the jurisdiction's own services depend on them less.
 - **People.** Their judgment and moral sense are needed as their end of the symbiotic relationship: Governing is a service people provide for themselves and for the machines, while execution is a service machines provide for themselves and for people.
 
