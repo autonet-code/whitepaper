@@ -53,25 +53,28 @@ One word per thing, used everywhere.
 | Agent | An on-chain identity a daemon acts as, by default its operator address. Any outside harness can drive it, across any number of sessions. |
 | Anchor | The winning epoch-close, recorded on Substrate.sol. |
 | App | A human-facing surface, web or OS-native. The Werule app serves Governance and Projects. The Autonet app is where the owner connects their wallet and manages a daemon |
+| Appeal window | How long after a ruling the DAO can still overrule it. |
 | Arbiter | Who rules on a dispute, named by the project's author. |
 | Autonet | The automation branch any jurisdiction can attach. Never a jurisdiction by itself. |
 | Autonet Epoch | One settlement period of Autonet. |
 | Backer | Someone who funds a project. Called contributor in the code. |
 | Bond | The stake an author puts behind a tool, in a token of the value index and valued at the parity of the moment it is posted, so publishing malware costs them: they lose it in proportion to the share of the reviewing REP that called the tool malware. Only bonded tools earn from the tool pool. |
 | Constitutional proposal | A proposal that needs the supermajority. |
+| Contest | The contractor matches the disputing backers' deposits, sending the disputed shares to the arbiter; not contesting concedes them. |
 | Contractor | Who does the work and gets paid. |
-| Cooling-off | The wait before signing, when backers can withdraw in full. |
+| Cooling-off | The wait before signing, when backers can withdraw in full, the immediate share included. |
 | Daemon | The node environment and Autonet's consensus unit. Computes the epoch-close, votes elections through its operator key and serves its Agents. |
 | DAO | A decentralized autonomous organization: the form a jurisdiction takes. A jurisdiction is a DAO, and its electorate decides through proposals. |
 | Delegate | A member who delegates to their own operator, accepts delegations there, watches all activity and earns delegate pay. |
 | Delegate pay | The delegate's share of a delegator's reward epoch payout. |
 | DHT | Distributed hash table: a lookup table all daemons share. It maps each daemon to its addresses, and each piece of content to the daemons that hold it. |
+| Dispute | A backer refuses the payout of their own share after the contractor declares the work done, depositing the arbitration fee. |
 | Election | The single-choice vote that picks which epoch-close gets anchored. |
 | Electorate | The totality of a jurisdiction's members. |
 | Epoch-close | The result of an Autonet epoch, computed by every daemon from gossiped events and the reviews on-chain. Always say epoch-close. |
 | Fork | A new jurisdiction started without the excluded addresses. |
 | Household | One wallet with the operator key and any Agents bound to it, so at least two on-chain identities. The economic unit. |
-| Immediate release | The part of a backer's funds paid at signing. It can't come back. |
+| Immediate release | The part of a backer's funds paid at signing, up to the immediate release cap. It pays no platform fee, earns no REP and can't come back. |
 | Jurisdiction | A self-governing polity on-chain: its members, the domain they hold authority over, and its own law, money, treasury and courts, enforced by contracts. Same as The On-Chain Jurisdiction and the Recursive Principial Body. |
 | Member | A REP holder. |
 | Operator key | The hot key a daemon holds. Votes elections and submits claims with REP delegated to it. |
@@ -79,14 +82,14 @@ One word per thing, used everywhere.
 | Owner | The person who controls a household's wallet. The household's other identities are bound to that wallet, and its earnings and REP are claimed to it. |
 | Parity | The DAO-set value of one token of the value index, in the jurisdiction's unit of value. One Registry key per token, edited by constitutional proposal. It prices REP and stakes, and never moves money. |
 | Passive member | A member who delegates to someone else's operator and can take the voting power back at any time. |
-| Pending veto | A live veto proposal: the contractor can't sign until it is decided. |
+| Pending veto | A live veto proposal registered on a project: it holds the signing during the cooling-off period, or the payout during the dispute window, until it is decided. |
 | Project | A funded escrow in the Projects module. The only crowdfunding path. |
 | Proposal | A DAO vote that, if passed, can be executed. |
 | Public service | A DAO under the jurisdiction, running its own daemons and fleets of robots and funded by proposal. |
 | Quorum | Minimum share of REP that must vote. Set per jurisdiction. |
 | Registry | The on-chain store of every setting. Also holds the treasury. |
 | Relay | A networking-only node. It introduces daemons to each other and carries connections to daemons that can't be reached directly. No chain role, no Agents. |
-| Release | Backers vote to pay out the locked funds, which closes the project. |
+| Release | The contractor's payout of the shares nobody disputed, once the dispute window has closed. Each backer decides for their own share: one who does nothing lets it be paid. |
 | REP | Voting weight, counted only once delegated. Each jurisdiction's token has its own symbol; REP is this paper's name for it. |
 | REP burn | The DAO destroys a holder's REP. A constitutional proposal. |
 | REP floor | The least REP an Autonet epoch-close mints. When the tool pool it divides is worth less, the difference is minted as REP only, to the same earners in the same proportions. A Registry entry set by constitutional proposal. |
