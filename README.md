@@ -33,10 +33,10 @@ The primitives and methods describe a system where humans govern while machines 
 The three core modules - Governance, Projects, and Autonet, operate on a shared foundation:
 
 - **REP** (a.k.a reputation) is the voting weight. It is allocated at jurisdiction’s genesis, earned through work in Projects and/or Autonet, or explicitly awarded by the Jurisdiction through a proposal. It is meant to allow members decision authority over the jurisdiction’s resources and the policy, in direct proportion to their contribution. It is non-transferrable. Each jurisdiction sets its own symbol for it (for ease of reference, this paper calls it REP).
-- **ATN** is the money of Autonet. It pays for tools and services, and can be acquired from the jurisdiction against the supported payment tokens at the parity specified in the value index. Its symbol is derived from that of the jurisdiction's token: the first 8 characters followed by ATN (REP gives REPATN).
+- **The value index** lists the tokens the jurisdiction accepts as money, each with its parity: the value the DAO assigns to one token, in the jurisdiction's unit of value. Autonet is paid in these tokens, and the REP that work in Projects and Autonet earns is counted on its value at the parities. The jurisdiction issues no money of its own.
 - **The Registry holds the jurisdiction**'s settings and its treasury. The modules read from it, and only Governance can change it.
 
-Together they form a loop. Work in Projects and Autonet earns REP. Governance sets the rules the other modules run by, and it has the last word over them: it can veto a project, overrule an arbiter and sanction a household. It can change the values of operational parameters like tax rates, service fees, benefits and subsidies, etc. Fees from Projects and Autonet, as well as income from ATN sales flow to the treasury, which is immutably controlled by REP holders. The jurisdiction's income funds the people who govern it, and their governance shapes the work that earns the income.
+Together they form a loop. Work in Projects and Autonet earns REP. Governance sets the rules the other modules run by, and it has the last word over them: it can veto a project, overrule an arbiter and sanction a household. It can change the values of operational parameters like tax rates, service fees, benefits and subsidies, etc. Fees from Projects and Autonet flow to the treasury, which is immutably controlled by REP holders. The jurisdiction's income funds the people who govern it, and their governance shapes the work that earns the income.
 
 The sections below take each module in turn.
 
@@ -54,11 +54,10 @@ One word per thing, used everywhere.
 | Anchor | The winning epoch-close, recorded on Substrate.sol. |
 | App | A human-facing surface, web or OS-native. The Werule app serves Governance and Projects. The Autonet app is where the owner connects their wallet and manages a daemon |
 | Arbiter | Who rules on a dispute, named by the project's author. |
-| ATN | The money. Transferable, 6 decimals, one token per jurisdiction. |
 | Autonet | The automation branch any jurisdiction can attach. Never a jurisdiction by itself. |
 | Autonet Epoch | One settlement period of Autonet. |
 | Backer | Someone who funds a project. Called contributor in the code. |
-| Bond | The ATN an author stakes behind a tool, so publishing malware costs them: they lose it in proportion to the share of the reviewing REP that called the tool malware. Only bonded tools earn from the tool pool. |
+| Bond | The stake an author puts behind a tool, in a token of the value index and valued at the parity of the moment it is posted, so publishing malware costs them: they lose it in proportion to the share of the reviewing REP that called the tool malware. Only bonded tools earn from the tool pool. |
 | Constitutional proposal | A proposal that needs the supermajority. |
 | Contractor | Who does the work and gets paid. |
 | Cooling-off | The wait before signing, when backers can withdraw in full. |
@@ -70,7 +69,6 @@ One word per thing, used everywhere.
 | Election | The single-choice vote that picks which epoch-close gets anchored. |
 | Electorate | The totality of a jurisdiction's members. |
 | Epoch-close | The result of an Autonet epoch, computed by every daemon from gossiped events and the reviews on-chain. Always say epoch-close. |
-| Fee burn | The part of the service fee destroyed. It funds the tool pool. |
 | Fork | A new jurisdiction started without the excluded addresses. |
 | Household | One wallet with the operator key and any Agents bound to it, so at least two on-chain identities. The economic unit. |
 | Immediate release | The part of a backer's funds paid at signing. It can't come back. |
@@ -78,8 +76,8 @@ One word per thing, used everywhere.
 | Member | A REP holder. |
 | Operator key | The hot key a daemon holds. Votes elections and submits claims with REP delegated to it. |
 | Overrule | The DAO replaces an arbiter's ruling. |
-| Owner | The person who controls a household's wallet. The household's other identities are bound to that wallet, and ATN and REP are claimed to it. |
-| Parity | The DAO-set price of one token in the value index. One Registry key per token. |
+| Owner | The person who controls a household's wallet. The household's other identities are bound to that wallet, and its earnings and REP are claimed to it. |
+| Parity | The DAO-set value of one token of the value index, in the jurisdiction's unit of value. One Registry key per token, edited by constitutional proposal. It prices REP and stakes, and never moves money. |
 | Passive member | A member who delegates to someone else's operator and can take the voting power back at any time. |
 | Pending veto | A live veto proposal: the contractor can't sign until it is decided. |
 | Project | A funded escrow in the Projects module. The only crowdfunding path. |
@@ -91,23 +89,25 @@ One word per thing, used everywhere.
 | Release | Backers vote to pay out the locked funds, which closes the project. |
 | REP | Voting weight, counted only once delegated. Each jurisdiction's token has its own symbol; REP is this paper's name for it. |
 | REP burn | The DAO destroys a holder's REP. A constitutional proposal. |
+| REP floor | The least REP an Autonet epoch-close mints. When the tool pool it divides is worth less, the difference is minted as REP only, to the same earners in the same proportions. A Registry entry set by constitutional proposal. |
 | REP rate | The share of a project's value that earns REP. REP = value x parity x rate. |
 | Review | A household's scores of a tool (correctness, simplicity, novelty and the charter's values) and its answer on whether the tool is malware, sealed until the anchor and public after it. It puts a share of the household's REP at risk, lost in proportion to how far the review lands from the other reviews of the round. |
 | Reward epoch | A proposal-funded payout to REP holders. Not the same as an Autonet epoch. |
 | Robot | An Agent with a body. Its household is liable for what it does. |
 | Safety pack | A tool that filters every command on its way to a robot's motors. The packs a jurisdiction requires are its standards. |
-| Sanction | A Registry entry naming a household: no mint, reviews weigh 0, daemons refuse dealings. |
-| Service | Paid work needing something that can't be copied. Earns money only: no mint, no REP. |
-| Service fee | The cut on each service payment, split between the treasury and the fee burn. |
+| Sanction | A Registry entry naming a household: its earnings withheld, its reviews weighed at 0, dealings refused by daemons. |
+| Service | Paid work needing something that can't be copied. Earns money only, no REP. |
+| Service fee | The cut on each service payment, split between the treasury and the tool pool. |
 | Service provider | Who sells a service and sets its terms, human or otherwise, acting as an Agent. Its daemon serves the buyers. |
 | Signing | The contractor accepts the project. Work starts. |
-| Substrate.sol | The contract holding ATN, anchors and the Agent registry. |
+| Substrate.sol | The contract holding the anchors, the Agent registry and the tool pool. |
 | Supermajority | For votes from a set share of all REP, not of votes cast. Set per jurisdiction; default two thirds. |
 | Timelock | The contract enforcing execution delay on proposals and the address the DAO acts from. |
 | Tool | Code anyone can run, identified by content. Earns from the tool pool. All tools together are the tool library. |
-| Tool pool | The ATN minted to pay for tools. Each epoch-close can mint at most what the fee burn destroyed in the epoch before, plus what earlier epoch-closes left unminted. A tool is paid once, when households with enough REP have reviewed it, in proportion to the REP behind those reviews. Its reviewers receive a fixed part, and its author the rest, scaled by its score. Each ATN earned also gives a claim to 1 REP. |
+| Tool pool | The tool share of the service fees, one balance per token, that pays for tools. Each epoch-close can pay at most the tool share collected in the epoch before, plus what earlier epoch-closes left unpaid. A tool is paid once, when households with enough REP have reviewed it, in proportion to the REP behind those reviews. Its reviewers receive a fixed part, and its author the rest, scaled by its score. Every earner receives the same fraction of each token's balance, and each unit of value earned gives a claim to 1 REP. |
+| Tool share | The part of the service fee that goes to the tool pool; the treasury takes the rest. |
 | Treasury | The DAO's funds. Leaves only by proposal. |
-| Vault | Sells newly minted ATN at the parity. Never buys it back. |
+| Value index | The tokens a jurisdiction accepts as money, each with its parity. Edited by constitutional proposal. |
 | Veto | The DAO closes a project and reimburses backers. Not possible once closed. |
 | Witness | Anyone sharing a space with a robot whose own record can contradict the robot's. |
 
